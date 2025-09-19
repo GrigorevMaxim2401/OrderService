@@ -1,4 +1,3 @@
-C:\_project\OrderService\OrderServiceApi\bin\Debug\net9.0\appsettings.Development.json
 C:\_project\OrderService\OrderServiceApi\bin\Debug\net9.0\appsettings.json
 C:\_project\OrderService\OrderServiceApi\bin\Debug\net9.0\OrderServiceApi.staticwebassets.endpoints.json
 C:\_project\OrderService\OrderServiceApi\bin\Debug\net9.0\OrderServiceApi.exe
@@ -160,3 +159,4 @@ C:\_project\OrderService\OrderServiceApi\obj\Debug\net9.0\refint\OrderServiceApi
 C:\_project\OrderService\OrderServiceApi\obj\Debug\net9.0\OrderServiceApi.pdb
 C:\_project\OrderService\OrderServiceApi\obj\Debug\net9.0\OrderServiceApi.genruntimeconfig.cache
 C:\_project\OrderService\OrderServiceApi\obj\Debug\net9.0\ref\OrderServiceApi.dll
+C:\_project\OrderService\OrderServiceApi\obj\Debug\net9.0\OrderServiceApi.sourcelink.json
