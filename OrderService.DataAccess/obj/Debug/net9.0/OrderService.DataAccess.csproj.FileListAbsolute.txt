@@ -1,0 +1,14 @@
+C:\_project\OrderService\OrderService.DataAccess\bin\Debug\net9.0\OrderService.DataAccess.deps.json
+C:\_project\OrderService\OrderService.DataAccess\bin\Debug\net9.0\OrderService.DataAccess.runtimeconfig.json
+C:\_project\OrderService\OrderService.DataAccess\bin\Debug\net9.0\OrderService.DataAccess.dll
+C:\_project\OrderService\OrderService.DataAccess\bin\Debug\net9.0\OrderService.DataAccess.pdb
+C:\_project\OrderService\OrderService.DataAccess\obj\Debug\net9.0\OrderService.DataAccess.csproj.AssemblyReference.cache
+C:\_project\OrderService\OrderService.DataAccess\obj\Debug\net9.0\OrderService.DataAccess.GeneratedMSBuildEditorConfig.editorconfig
+C:\_project\OrderService\OrderService.DataAccess\obj\Debug\net9.0\OrderService.DataAccess.AssemblyInfoInputs.cache
+C:\_project\OrderService\OrderService.DataAccess\obj\Debug\net9.0\OrderService.DataAccess.AssemblyInfo.cs
+C:\_project\OrderService\OrderService.DataAccess\obj\Debug\net9.0\OrderService.DataAccess.csproj.CoreCompileInputs.cache
+C:\_project\OrderService\OrderService.DataAccess\obj\Debug\net9.0\OrderService.DataAccess.dll
+C:\_project\OrderService\OrderService.DataAccess\obj\Debug\net9.0\refint\OrderService.DataAccess.dll
+C:\_project\OrderService\OrderService.DataAccess\obj\Debug\net9.0\OrderService.DataAccess.pdb
+C:\_project\OrderService\OrderService.DataAccess\obj\Debug\net9.0\OrderService.DataAccess.genruntimeconfig.cache
+C:\_project\OrderService\OrderService.DataAccess\obj\Debug\net9.0\ref\OrderService.DataAccess.dll
