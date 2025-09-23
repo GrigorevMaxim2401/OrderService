@@ -1,10 +1,10 @@
-using MediatR;
+п»їusing MediatR;
 using OrderService.DataAccess.Models;
 
 namespace OrderServiceApi.UseCases
 {
     /// <summary>
-    /// Команда запроса заказа по Id. Используется с MediatR для получения заказа из базы данных.
+    /// РљРѕРјР°РЅРґР° Р·Р°РїСЂРѕСЃР° Р·Р°РєР°Р·Р° РїРѕ Id. РСЃРїРѕР»СЊР·СѓРµС‚СЃСЏ СЃ MediatR РґР»СЏ РїРѕР»СѓС‡РµРЅРёСЏ Р·Р°РєР°Р·Р° РёР· Р±Р°Р·С‹ РґР°РЅРЅС‹С….
     /// </summary>
     public record GetOrderQuery(int Id) : IRequest<Order?>;
 }

@@ -1,4 +1,4 @@
-using Confluent.Kafka;
+п»їusing Confluent.Kafka;
 using MediatR;
 using Microsoft.Extensions.Logging;
 using OrderService.DataAccess;
@@ -9,7 +9,7 @@ using OrderServiceApi.Services;
 namespace OrderServiceApi.UseCases
 {
     /// <summary>
-    /// Обработчик команды AddOrderCommand, создаёт заказ в базе данных и отправляет событие в Kafka.
+    /// РћР±СЂР°Р±РѕС‚С‡РёРє РєРѕРјР°РЅРґС‹ AddOrderCommand, СЃРѕР·РґР°С‘С‚ Р·Р°РєР°Р· РІ Р±Р°Р·Рµ РґР°РЅРЅС‹С… Рё РѕС‚РїСЂР°РІР»СЏРµС‚ СЃРѕР±С‹С‚РёРµ РІ Kafka.
     /// </summary>
     public class AddOrderCommandHandler : IRequestHandler<AddOrderCommand, Order>
     {
@@ -17,7 +17,7 @@ namespace OrderServiceApi.UseCases
         private readonly ILogger<AddOrderCommandHandler> _logger;
         private readonly IKafkaProducerService _kafkaProducer;
         /// <summary>
-        /// Конструктор с внедрением зависимостей: контекст БД, логгер и Kafka продюсер.
+        /// РљРѕРЅСЃС‚СЂСѓРєС‚РѕСЂ СЃ РІРЅРµРґСЂРµРЅРёРµРј Р·Р°РІРёСЃРёРјРѕСЃС‚РµР№: РєРѕРЅС‚РµРєСЃС‚ Р‘Р”, Р»РѕРіРіРµСЂ Рё Kafka РїСЂРѕРґСЋСЃРµСЂ.
         /// </summary>
         public AddOrderCommandHandler(IDbContext db, ILogger<AddOrderCommandHandler> logger, IKafkaProducerService kafkaProducer)
         {
@@ -26,23 +26,23 @@ namespace OrderServiceApi.UseCases
             _kafkaProducer = kafkaProducer;
         }
         /// <summary>
-        /// Создаёт новый заказ, сохраняет его в БД и отправляет событие в Kafka.
+        /// РЎРѕР·РґР°С‘С‚ РЅРѕРІС‹Р№ Р·Р°РєР°Р·, СЃРѕС…СЂР°РЅСЏРµС‚ РµРіРѕ РІ Р‘Р” Рё РѕС‚РїСЂР°РІР»СЏРµС‚ СЃРѕР±С‹С‚РёРµ РІ Kafka.
         /// </summary>
         public async Task<Order> Handle(AddOrderCommand request, CancellationToken cancellationToken)
         {
-            // Валидация входных данных
+            // Р’Р°Р»РёРґР°С†РёСЏ РІС…РѕРґРЅС‹С… РґР°РЅРЅС‹С…
             if (request == null)
-                throw new ArgumentNullException(nameof(request), "Данные заказа не могут быть пустыми.");
+                throw new ArgumentNullException(nameof(request), "Р”Р°РЅРЅС‹Рµ Р·Р°РєР°Р·Р° РЅРµ РјРѕРіСѓС‚ Р±С‹С‚СЊ РїСѓСЃС‚С‹РјРё.");
             if (string.IsNullOrWhiteSpace(request.FullName))
-                throw new ArgumentException("Поле FullName обязательно для заполнения.");
+                throw new ArgumentException("РџРѕР»Рµ FullName РѕР±СЏР·Р°С‚РµР»СЊРЅРѕ РґР»СЏ Р·Р°РїРѕР»РЅРµРЅРёСЏ.");
             if (string.IsNullOrWhiteSpace(request.Email))
-                throw new ArgumentException("Поле Email обязательно для заполнения.");
+                throw new ArgumentException("РџРѕР»Рµ Email РѕР±СЏР·Р°С‚РµР»СЊРЅРѕ РґР»СЏ Р·Р°РїРѕР»РЅРµРЅРёСЏ.");
             if (request.Amount <= 0)
-                throw new ArgumentException("Сумма заказа должна быть больше 0.");
+                throw new ArgumentException("РЎСѓРјРјР° Р·Р°РєР°Р·Р° РґРѕР»Р¶РЅР° Р±С‹С‚СЊ Р±РѕР»СЊС€Рµ 0.");
             if (string.IsNullOrWhiteSpace(request.PaymentStatus))
-                throw new ArgumentException("Статус оплаты обязателен.");
+                throw new ArgumentException("РЎС‚Р°С‚СѓСЃ РѕРїР»Р°С‚С‹ РѕР±СЏР·Р°С‚РµР»РµРЅ.");
 
-            // Создаём новый объект заказа
+            // РЎРѕР·РґР°С‘Рј РЅРѕРІС‹Р№ РѕР±СЉРµРєС‚ Р·Р°РєР°Р·Р°
             var order = new Order
             {
                 FullName = request.FullName,
@@ -51,17 +51,17 @@ namespace OrderServiceApi.UseCases
                 PaymentStatus = request.PaymentStatus
             };
 
-            // Добавляем заказ в БД
+            // Р”РѕР±Р°РІР»СЏРµРј Р·Р°РєР°Р· РІ Р‘Р”
             _db.Orders.Add(order);
             await _db.SaveChangesAsync(cancellationToken);
 
-            // Логируем
+            // Р›РѕРіРёСЂСѓРµРј
             _logger.LogInformation(
-                "Создан заказ ID={Id}, сумма={Amount}, статус={Status}",
+                "РЎРѕР·РґР°РЅ Р·Р°РєР°Р· ID={Id}, СЃСѓРјРјР°={Amount}, СЃС‚Р°С‚СѓСЃ={Status}",
                 order.Id, order.Amount, order.PaymentStatus
             );
 
-            // Отправляем событие в Kafka
+            // РћС‚РїСЂР°РІР»СЏРµРј СЃРѕР±С‹С‚РёРµ РІ Kafka
             await _kafkaProducer.ProduceOrderCreatedAsync(new
             {
                 order.Id,
@@ -70,7 +70,7 @@ namespace OrderServiceApi.UseCases
                 order.PaymentStatus
             }, cancellationToken);
 
-            _logger.LogInformation("Отправлено событие OrderCreated в Kafka для заказа ID={Id}", order.Id);
+            _logger.LogInformation("РћС‚РїСЂР°РІР»РµРЅРѕ СЃРѕР±С‹С‚РёРµ OrderCreated РІ Kafka РґР»СЏ Р·Р°РєР°Р·Р° ID={Id}", order.Id);
 
             return order;
         }

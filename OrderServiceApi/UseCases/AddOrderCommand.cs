@@ -1,10 +1,10 @@
-using MediatR;
+п»їusing MediatR;
 using OrderService.DataAccess.Models;
 
 namespace OrderServiceApi.UseCases
 {
     /// <summary>
-    /// Команда для создания нового заказа
+    /// РљРѕРјР°РЅРґР° РґР»СЏ СЃРѕР·РґР°РЅРёСЏ РЅРѕРІРѕРіРѕ Р·Р°РєР°Р·Р°
     /// </summary>
     public record AddOrderCommand(string FullName, string Email, decimal Amount, string PaymentStatus) : IRequest<Order>;
 }

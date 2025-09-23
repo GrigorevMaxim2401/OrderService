@@ -1,4 +1,4 @@
-using MediatR;
+п»їusing MediatR;
 using Microsoft.AspNetCore.Mvc;
 using OrderService.DataAccess.Models;
 using OrderServiceApi.UseCases;
@@ -6,7 +6,7 @@ using OrderServiceApi.UseCases;
 namespace OrderServiceApi.Controllers
 {
     /// <summary>
-    /// Контроллер для управления заказами
+    /// РљРѕРЅС‚СЂРѕР»Р»РµСЂ РґР»СЏ СѓРїСЂР°РІР»РµРЅРёСЏ Р·Р°РєР°Р·Р°РјРё
     /// </summary>
     [ApiController]
     [Route("orders")]
@@ -15,7 +15,7 @@ namespace OrderServiceApi.Controllers
         private readonly IMediator _mediator;
 
         /// <summary>
-        /// Конструктор с внедрением MediatR
+        /// РљРѕРЅСЃС‚СЂСѓРєС‚РѕСЂ СЃ РІРЅРµРґСЂРµРЅРёРµРј MediatR
         /// </summary>
         public OrdersController(IMediator mediator)
         {
@@ -23,36 +23,36 @@ namespace OrderServiceApi.Controllers
         }
 
         /// <summary>
-        /// Создаёт новый заказ
+        /// РЎРѕР·РґР°С‘С‚ РЅРѕРІС‹Р№ Р·Р°РєР°Р·
         /// </summary>
         [HttpPost]
         public async Task<Order> Add([FromBody] AddOrderCommand command)
         {
-            // Проверка на null
+            // РџСЂРѕРІРµСЂРєР° РЅР° null
             if (command == null)
-                throw new ArgumentNullException(nameof(command), "Тело запроса не должно быть пустым.");
+                throw new ArgumentNullException(nameof(command), "РўРµР»Рѕ Р·Р°РїСЂРѕСЃР° РЅРµ РґРѕР»Р¶РЅРѕ Р±С‹С‚СЊ РїСѓСЃС‚С‹Рј.");
 
-            // Простая валидация полей
+            // РџСЂРѕСЃС‚Р°СЏ РІР°Р»РёРґР°С†РёСЏ РїРѕР»РµР№
             if (string.IsNullOrWhiteSpace(command.FullName))
-                throw new ArgumentException("Поле FullName обязательно для заполнения.");
+                throw new ArgumentException("РџРѕР»Рµ FullName РѕР±СЏР·Р°С‚РµР»СЊРЅРѕ РґР»СЏ Р·Р°РїРѕР»РЅРµРЅРёСЏ.");
             if (string.IsNullOrWhiteSpace(command.Email))
-                throw new ArgumentException("Поле Email обязательно для заполнения.");
+                throw new ArgumentException("РџРѕР»Рµ Email РѕР±СЏР·Р°С‚РµР»СЊРЅРѕ РґР»СЏ Р·Р°РїРѕР»РЅРµРЅРёСЏ.");
             if (command.Amount <= 0)
-                throw new ArgumentException("Сумма заказа должна быть больше 0.");
+                throw new ArgumentException("РЎСѓРјРјР° Р·Р°РєР°Р·Р° РґРѕР»Р¶РЅР° Р±С‹С‚СЊ Р±РѕР»СЊС€Рµ 0.");
             if (string.IsNullOrWhiteSpace(command.PaymentStatus))
-                throw new ArgumentException("Поле PaymentStatus обязательно для заполнения.");
+                throw new ArgumentException("РџРѕР»Рµ PaymentStatus РѕР±СЏР·Р°С‚РµР»СЊРЅРѕ РґР»СЏ Р·Р°РїРѕР»РЅРµРЅРёСЏ.");
 
             return await _mediator.Send(command);
         }
 
         /// <summary>
-        /// Получает заказ по Id
+        /// РџРѕР»СѓС‡Р°РµС‚ Р·Р°РєР°Р· РїРѕ Id
         /// </summary>
         [HttpGet("{id}")]
         public async Task<Order?> Get(int id)
         {
             if (id <= 0)
-                throw new ArgumentException("Id заказа должен быть положительным числом.");
+                throw new ArgumentException("Id Р·Р°РєР°Р·Р° РґРѕР»Р¶РµРЅ Р±С‹С‚СЊ РїРѕР»РѕР¶РёС‚РµР»СЊРЅС‹Рј С‡РёСЃР»РѕРј.");
 
             return await _mediator.Send(new GetOrderQuery(id));
         }

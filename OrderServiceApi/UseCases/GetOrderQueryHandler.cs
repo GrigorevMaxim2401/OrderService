@@ -1,4 +1,4 @@
-using MediatR;
+п»їusing MediatR;
 using Microsoft.EntityFrameworkCore;
 using OrderService.DataAccess;
 using OrderService.DataAccess.Models;
@@ -7,30 +7,30 @@ using OrderServiceApi.Services;
 namespace OrderServiceApi.UseCases
 {
     /// <summary>
-    /// Обработчик запроса GetOrderQuery. Выполняет поиск заказа по Id в базе данных.
+    /// РћР±СЂР°Р±РѕС‚С‡РёРє Р·Р°РїСЂРѕСЃР° GetOrderQuery. Р’С‹РїРѕР»РЅСЏРµС‚ РїРѕРёСЃРє Р·Р°РєР°Р·Р° РїРѕ Id РІ Р±Р°Р·Рµ РґР°РЅРЅС‹С….
     /// </summary>
     public class GetOrderQueryHandler : IRequestHandler<GetOrderQuery, Order?>
     {
         private readonly IDbContext _db;
         /// <summary>
-        /// Конструктор с внедрением зависимости DbContext
+        /// РљРѕРЅСЃС‚СЂСѓРєС‚РѕСЂ СЃ РІРЅРµРґСЂРµРЅРёРµРј Р·Р°РІРёСЃРёРјРѕСЃС‚Рё DbContext
         /// </summary>
         public GetOrderQueryHandler(IDbContext db)
         {
             _db = db;
         }
         /// <summary>
-        /// Обработка запроса. Возвращает заказ по Id или null, если заказ не найден
+        /// РћР±СЂР°Р±РѕС‚РєР° Р·Р°РїСЂРѕСЃР°. Р’РѕР·РІСЂР°С‰Р°РµС‚ Р·Р°РєР°Р· РїРѕ Id РёР»Рё null, РµСЃР»Рё Р·Р°РєР°Р· РЅРµ РЅР°Р№РґРµРЅ
         /// </summary>
         public async Task<Order?> Handle(GetOrderQuery request, CancellationToken cancellationToken)
         {
-            // Валидация входных данных
+            // Р’Р°Р»РёРґР°С†РёСЏ РІС…РѕРґРЅС‹С… РґР°РЅРЅС‹С…
             if (request == null)
-                throw new ArgumentNullException(nameof(request), "Запрос не может быть пустым.");
+                throw new ArgumentNullException(nameof(request), "Р—Р°РїСЂРѕСЃ РЅРµ РјРѕР¶РµС‚ Р±С‹С‚СЊ РїСѓСЃС‚С‹Рј.");
             if (request.Id <= 0)
-                throw new ArgumentException("Id заказа должен быть больше 0.");
+                throw new ArgumentException("Id Р·Р°РєР°Р·Р° РґРѕР»Р¶РµРЅ Р±С‹С‚СЊ Р±РѕР»СЊС€Рµ 0.");
 
-            // Получение заказа по Id из базы данных, возвращает null если не найден
+            // РџРѕР»СѓС‡РµРЅРёРµ Р·Р°РєР°Р·Р° РїРѕ Id РёР· Р±Р°Р·С‹ РґР°РЅРЅС‹С…, РІРѕР·РІСЂР°С‰Р°РµС‚ null РµСЃР»Рё РЅРµ РЅР°Р№РґРµРЅ
             return await _db.Orders.FirstOrDefaultAsync(o => o.Id == request.Id, cancellationToken);
         }
     }

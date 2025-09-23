@@ -1,21 +1,21 @@
-using Microsoft.EntityFrameworkCore;
+п»їusing Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 using OrderService.DataAccess.Models;
 
 namespace OrderService.DataAccess.Configurations
 {
     /// <summary>
-    /// Конфигурация сущности Order для EF Core, определяет таблицу, ключи и свойства
+    /// РљРѕРЅС„РёРіСѓСЂР°С†РёСЏ СЃСѓС‰РЅРѕСЃС‚Рё Order РґР»СЏ EF Core, РѕРїСЂРµРґРµР»СЏРµС‚ С‚Р°Р±Р»РёС†Сѓ, РєР»СЋС‡Рё Рё СЃРІРѕР№СЃС‚РІР°
     /// </summary>
     public class OrderConfiguration : IEntityTypeConfiguration<Order>
     {
         public void Configure(EntityTypeBuilder<Order> builder)
         {
             builder.ToTable("orders");
-            // Первичный ключ
+            // РџРµСЂРІРёС‡РЅС‹Р№ РєР»СЋС‡
             builder.HasKey(o => o.Id);
 
-            // Настройка свойств с ограничениями
+            // РќР°СЃС‚СЂРѕР№РєР° СЃРІРѕР№СЃС‚РІ СЃ РѕРіСЂР°РЅРёС‡РµРЅРёСЏРјРё
             builder.Property(o => o.FullName).IsRequired().HasMaxLength(200);
             builder.Property(o => o.Email).IsRequired().HasMaxLength(200);
             builder.Property(o => o.Amount).IsRequired().HasColumnType("decimal(18,2)");
